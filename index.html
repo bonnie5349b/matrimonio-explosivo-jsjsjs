@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Toda La Vida</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --naranja: #ff7b00;
+            --naranja-brillo: #ffaa00;
+            --negro: #0a0a0a;
+            --glass: rgba(255, 123, 0, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--negro);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Fondo animado de partículas */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+        }
+
+        .star {
+            position: absolute;
+            background: var(--naranja);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: float 10s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* Contenedor Principal */
+        .card {
+            background: rgba(20, 20, 20, 0.8);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass);
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 0 40px rgba(255, 123, 0, 0.2);
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--naranja);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .carta {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: #e0e0e0;
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+
+        .pregunta {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--naranja-brillo);
+            margin-top: 20px;
+            display: block;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 30px;
+            height: 60px;
+        }
+
+        .btn {
+            padding: 12px 40px;
+            border-radius: 50px;
+            border: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        #btnSi {
+            background: var(--naranja);
+            color: black;
+            box-shadow: 0 0 15px var(--naranja);
+        }
+
+        #btnSi:hover {
+            transform: scale(1.1);
+            background: var(--naranja-brillo);
+            box-shadow: 0 0 25px var(--naranja-brillo);
+        }
+
+        #btnNo {
+            background: transparent;
+            color: var(--naranja);
+            border: 1px solid var(--naranja);
+        }
+
+        /* Pantalla de éxito */
+        #celebracion {
+            display: none;
+            text-align: center;
+            animation: fadeIn 1.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .corazon {
+            color: var(--naranja);
+            font-size: 5rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background" id="bg"></div>
+
+    <div class="card" id="proposalCard">
+        <div id="contenidoInicial">
+            <h1>Para mi amor...</h1>
+            <div class="carta">
+                Desde que llegaste a mi vida, el mundo ha tomado un color diferente. No solo has estado presente en mis mejores días, sino que te has convertido en el motivo de mis sonrisas y en mi refugio más seguro. He aprendido que la felicidad no es un destino, sino cada momento que paso a tu lado.
+                <br><br>
+                Hoy quiero dejar de imaginar un futuro juntos para empezar a construirlo oficialmente. Eres la persona con la que quiero compartir cada amanecer, cada reto y cada sueño.
+                <span class="pregunta">¿Me harías el honor de casarte conmigo?</span>
+            </div>
+
+            <div class="btn-container">
+                <button class="btn" id="btnSi" onclick="aceptar()">SÍ, ACEPTO</button>
+                <button class="btn" id="btnNo" onmouseover="escapar()">No</button>
+            </div>
+        </div>
+
+        <div id="celebracion">
+            <div class="corazon">🧡</div>
+            <h1>¡Dijo que sí!</h1>
+            <p style="font-size: 1.2rem;">Prometo amarte y cuidarte cada día de mi vida.<br>Este es solo el comienzo de nuestra mejor aventura.</p>
+        </div>
+    </div>
+
+    <script>
+        // Crear partículas de fondo
+        const bg = document.getElementById('bg');
+        for (let i = 0; i < 50; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.width = star.style.height = Math.random() * 5 + 'px';
+            star.style.animationDelay = Math.random() * 10 + 's';
+            star.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            bg.appendChild(star);
+        }
+
+        function escapar() {
+            const btnNo = document.getElementById('btnNo');
+            // Generar posición aleatoria dentro de la ventana
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
+            
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        }
+
+        function aceptar() {
+            document.getElementById('contenidoInicial').style.display = 'none';
+            document.getElementById('celebracion').style.display = 'block';
+            
+            // Cambiar el brillo de la tarjeta
+            document.getElementById('proposalCard').style.boxShadow = "0 0 60px rgba(255, 123, 0, 0.6)";
+        }
+    </script>
+</body>
+</html>
